@@ -32,5 +32,5 @@ kde-pipeline/
 |---|---|---|---|
 | Lilah Johnson |Task-3 and 4 | 904300259|laj0039|
 | Fredrika Dunson |Task-1 functions 1-4 |904297725|ftd0002|
-| Trinity|Task-1 functions 5-6 and Task-2  |||
+| Trinity|Task-1 functions 5-6 and Task-2  |904322670|tzs0119|
 
