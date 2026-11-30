@@ -1,0 +1,407 @@
+/etc/default/docker file,Ensure that ownership and group-ownership is correctly set to root
+/etc/default/docker file,Ensure that the file is writeable only by root
+/etc/default/docker file permissions,Ensure that the file permissions are set to 644 or more restrictively
+/etc/docker directory,Ensure that /etc/docker directory permissions are appropriately set
+/etc/docker directory,Ensure that /etc/docker directory permissions are set to 755 or more restrictively
+/etc/sysconfig/docker file,Ensure that the file permissions are set to 644 or more restrictively
+/etc/sysconfig/docker file permissions,Ensure that the file permissions are set to 644 or more restrictively
+apparmor profile,Enable anti-exploitation features on enterprise assets and software, where possible, such as Microsoft® Data Execution Prevention (DEP), Windows® Defender Exploit Guard (WDEG), or Apple® System Integrity Protection (SIP) and Gatekeeper.
+apparmor profile,Set the SELinux State. Set the SELinux Policy. Create or import a SELinux policy template for Docker containers.
+apparmor profile,Start Docker in daemon mode with SELinux enabled.
+audit log,Audit /usr/bin/containerd-shim-runc-v1 if applicable.
+audit log,Audit /usr/bin/runc if applicable
+audit log,You should add a rule for /etc/containerd/config.toml file.
+audit log,You should verify that there is an audit rule associated with the /etc/docker/daemon.json file.
+audit rule,Add a rule for /usr/bin/containerd-shim-runc-v1 file.
+audit rule,Add a rule for /usr/bin/runc file.
+audit.rules,-w /etc/sysconfig/docker -k docker
+audit.rules,Add a rule for /etc/audit/audit.rules
+audit.rules,Add the line below to the /etc/audit/audit.rules file:
+audit.rules,Audit /etc/default/docker
+audit.rules,Then restart the audit daemon.
+audit.rules.d/audit.rules,Add the line below to the /etc/audit/rules.d/audit.rules file: -w /var/run/docker.sock -k docker
+audit.rules.d/audit.rules,Then restart the audit daemon.
+auditctl,Then restart the audit daemon.
+auditctl,You should verify that there is an audit rule corresponding to /usr/bin/containerd-shim-runc-v1 file.
+auditctl -l,grep /etc/docker
+base device size,Carefully choose the base device size
+base device size,Ensure base device size is not changed until needed
+cgroup usage,Ensure that Docker's default bridge 'docker0' is not used
+cgroup usage,Ensure that the Docker socket is not mounted inside any containers
+cgroup usage,Ensure that the host's user namespaces are not shared
+cis build kits,CIS Build Kits, or internally developed remediation methods should never be applied to production systems without proper testing.
+cis build kits,Proper testing consists of the following: - Understand the configuration (including installed applications) of the targeted systems. Various parts of the organization may need different configurations (e.g., software developers vs standard office workers). - Read the Impact section of the given Recommendation to help determine if there might be an issue with the targeted systems. - Test the configuration changes with representative lab system(s). If issues arise during testing, they can be resolved prior to deploying to any production systems. - When testing is complete, initially deploy to a small sub-set of production systems and monitor closely for issues. If there are issues, they can be resolved prior to deploying more broadly. - When the initial deployment above is completes successfully, iteratively deploy to additional systems and monitor closely for issues. Repeat this process until the full deployment is complete.
+cis controls,Audit: Run one of the commands below and ensure that the node certificate Expiry Duration is set as appropriate
+cis controls,Controls: Version Control IG 1 IG 2 IG 3 v8
+cis controls,Impact: None
+cis controls,None
+cis controls,Rationale: The swarm manager auto-lock key is not automatically rotated
+cis controls,Version Control IG 1 IG 2 IG 3
+cis controls,Version Control IG 1 IG 2 IG 3 v8
+cis docker benchmark,Ensure that a user for the container has been created
+cis docker benchmark,Ensure that docker exec commands are not used with the user=root option
+container auditing,Ensure auditing is configured for Docker files and directories
+container auditing,Ensure auditing is configured for the Docker daemon
+container health check,If the container image does not have an HEALTHCHECK instruction defined, use the --health-cmd parameter at container runtime to check container health.
+container health check,Use the --health-cmd parameter at container runtime to check container health
+container host hardening,Audit: Ensure that the host specific security guidelines are followed. Ask the system administrators which security benchmark the current host system should currently be compliant with and check that security standards associated with this standard are currently in place.
+container host hardening,Default Value: By default, the host has factory setting and is not hardened.
+container host hardening,Description: A container host is able to run one or more containers.
+container host hardening,Ensure the container host has been Hardened (Manual)
+container host hardening,Not hardening the host system could lead to security exposures and breaches.
+container host hardening,Profile Applicability - Level 1 - Docker - Linux
+container host hardening,Rationale: You should follow infrastructure security best practices and harden your host OS.
+container host hardening,References: 1. https://docs.docker.com/engine/security/ 2. https://www.cisecurity.org/cis-benchmarks/
+container host hardening,Remediation: You may consider various CIS Security Benchmarks for your container host.
+container image configuration,Ensure that content trust for Docker is Enabled
+container image configuration,Ensure that HEALTHCHECK instructions have been added to container images
+container image configuration,Ensure that only verified packages are installed in the container
+container image sprawl,Avoid keeping a large number of container images on the same host.
+container image sprawl,Use only tagged images as appropriate.
+container live-restore,Enable full support of daemon-less containers within Docker
+container live-restore,Ensure that Docker does not stop containers on shutdown or restore
+container live-restore,Ensure that it properly reconnects to the container when restarted
+container on-failure restart policy,Ensure that the 'on-failure' container restart policy is set to '5
+container on-failure restart policy,Limit the restart attempts to 5
+container port mapping,Ensure that mapping a container port to a privileged host port is not allowed
+container port mapping,Ensure that only needed ports are open on the container
+container privileged flag,Restrict administrator privileges to dedicated administrator accounts on enterprise assets.
+container privileged flag,You should not allow sensitive host system directories such as those listed below to be mounted as container volumes, especially in read-write mode.
+container restricted privileges,Ensure that the no_new_priv bit is set in the kernel.
+container restricted privileges,Restrict the container from acquiring additional privileges via suid or sgid bits.
+container root filesystem,Enabling this option forces containers at runtime to explicitly define their data writing strategy to persist or not persist their data.
+container root filesystem,Ensure that the container's root filesystem is mounted as read-only
+container runtime configuration,Ensure that AppArmor Profile is enabled
+container runtime configuration,Ensure that Docker engine instance will not listen on any network ports
+container runtime configuration,Ensure that Linux kernel capabilities are restricted within containers
+container runtime configuration,Ensure that privileged containers are not used
+container runtime configuration,Ensure that SELinux security options are set
+container runtime configuration,Ensure that swarm mode is not enabled, if not needed
+container security operations,Ensure that only verified packages are installed
+container security operations,Ensure that update instructions are not used alone in Dockerfiles
+container security options,Ensure that Docker daemon --selinux-enabled is used
+container security options,Ensure that, if applicable, SELinux security options are set
+container sprawl,The flexibility of containers makes it easy to run multiple instances of applications and therefore indirectly leads to Docker images that can exist at varying security patch levels.
+container sprawl,You should not keep a large number of containers on the same host.
+container sprawl,You should periodically check your container inventory on each host and clean up containers which are not in active use with the command below: docker container prune
+container traffic binding,By default, Docker containers can make connections to the outside world
+container traffic binding,Ensure that incoming container traffic is bound to a specific host interface
+container traffic binding,You should only allow container services to be contacted through a specific external interface on the host machine
+container unnecessary packages,Ensure that containers have as small a footprint as possible
+container unnecessary packages,Ensure that unnecessary packages are not installed in the container
+container user,Ensure auditing is configured for the Docker daemon
+container user,Ensure images are scanned and rebuilt to include security patches
+container user,Ensure only trusted users are allowed to control Docker daemon
+container user,Ensure that containers use only trusted base images
+container user,Ensure that unnecessary packages are not installed in the container
+containerd,A separate partition should also be created for audit logs to avoid filling up any other critical partition.
+containerd,Audit /usr/bin/containerd if applicable.
+containerd,Impact: Auditing can generate large log files. You should ensure that these are rotated and archived periodically.
+containerd,Rationale: As well as auditing the normal Linux file system and system calls, you should audit all Docker related files and directories.
+containerd socket file permissions,Set the file permissions of the Containerd socket file to 660
+containerd socket file permissions,Verify that the Containerd socket file has permissions of 660 or are configured more restrictively
+containerd.sock,Audit containerd.sock
+containerd.sock,Ensure that the Docker --containerd option is used
+controlled use of administrative privileges,Controlled Use of Administrative Privileges
+controlled use of administrative privileges,Ensure network traffic is restricted between containers on the default bridge (Manual)
+copy,Ensure secrets are not stored in Dockerfiles
+copy,Ensure secrets are not stored in Dockerfiles.
+copy,Ensure that COPY is used instead of ADD in Dockerfiles
+copy,Ensure that COPY is used instead of ADD in Dockerfiles.
+copy instruction,Use COPY rather than ADD instructions in Dockerfiles
+copy instruction,Use the COPY instruction instead of the ADD instruction in the Dockerfile
+daemon.json,Configure data access control lists
+daemon.json,Ensure that daemon.json file permissions are set to 644 or more restrictive
+daemon.json,Ensure that the /etc/default/docker file ownership is set to root:root
+daemon.json,Ensure that the /etc/default/docker file permissions are set to 644 or more restrictively
+daemon.json,Ensure that the daemon.json file individual ownership and group ownership is correctly set to root, if it is in use.
+daemon.json,Ensure that the daemon.json file is owned and group owned by root
+daemon.json,Ensure that the daemon.json file ownership is set to root:root
+daemon.json,Ensure that the daemon.json file permissions are set to 644 or more restrictively
+daemon.json,Ensure that the file is owned and group owned by root to ensure it can not be modified by less privileged users.
+data access control lists,Apply data access control lists, also known as access permissions, to local and remote file systems, network share, claims, application, or database specific access control lists.
+data access control lists,Configure data access control lists based on a user’s need to know
+default ulimit,Define a default ulimit as is needed in your environment.
+default ulimit,Ensure that the setting is appropriate.
+default ulimit,Ensure the default ulimit is configured appropriately
+default ulimit,Set the default ulimit for the Docker daemon
+description,By default, all containers on a Docker host share resources equally. By using the resource management capabilities of the Docker host, you can control the amount of memory that a container is able to use.
+devicemapper,Ensure devicemapper is not used as storage driver
+devicemapper,Ensure devicemapper storage driver is not used
+docker - linux level 1,Acts as defense in depth measure
+docker - linux level 1,Be intended for environments or use cases where security is paramount.
+docker - linux level 1,Be practical and prudent; provide a clear security benefit; and not inhibit the utility of the technology beyond acceptable means.
+docker - linux level 1,May negatively inhibit the utility or performance of the technology
+docker - linux level 2,Acts as defense in depth measure
+docker - linux level 2,Are intended for environments or use cases where security is paramount.
+docker - linux level 2,May negatively inhibit the utility or performance of the technology
+docker authorization plugin,Configure the authorization policy as desired
+docker authorization plugin,Install/Create an authorization plugin
+docker authorization plugin,Start the docker daemon as below
+docker config.toml,Audit /etc/containerd/config.toml
+docker config.toml,Ensure that the Docker daemon runs with root privileges
+docker config.toml,Ensure that the Docker daemon's behavior depends on some key files and directories
+docker container prune,You should periodically check your container inventory on each host and clean up containers which are not in active use with the command below: docker container prune
+docker container user,Ensure that a user for the container has been created
+docker container user,Ensure that docker exec commands are not used with the user=root option
+docker content trust,Ensure Content Trust is enabled
+docker content trust,Execute the echo command to verify content trust
+docker daemon,Ensure that the Docker daemon is owned by root
+docker daemon,Ensure that the Docker daemon runs as root
+docker daemon access,Ensure only trusted users are allowed to control Docker daemon
+docker daemon access,Remove any untrusted users from the docker group
+docker daemon auditing,Ensure auditing is configured for Docker files and directories
+docker daemon auditing,Ensure auditing is configured for the Docker daemon
+docker daemon auditing,Ensure that there are audit rules for the Docker daemon
+docker daemon auditing,Verify that there are audit rules for the Docker daemon
+docker daemon configuration,Ensure that /etc/docker directory permissions are set to 755 or more restrictively
+docker daemon configuration,Ensure that docker.service file permissions are appropriately set
+docker daemon configuration,Ensure that docker.socket file ownership is set to root:root
+docker daemon configuration,Ensure that docker.socket file permissions are set to 644 or more restrictive
+docker daemon configuration,Ensure that registry certificate file ownership is set to root:root
+docker daemon configuration,Ensure that the /etc/docker directory ownership is set to root:root
+docker daemon configuration,Ensure the docker.service file ownership is set to root:root
+docker daemon configuration files,Ensure that the docker.service file ownership is set to root:root
+docker daemon configuration files,Ensure that the docker.service file permissions are appropriately set
+docker daemon logging,Ensure that there are audit rules for the Docker daemon
+docker daemon logging,Verify that there are audit rules for the Docker daemon
+docker engine v26.1.4,Ensure that Docker Engine v26.1.4 is deployed
+docker engine v26.1.4,Ensure that the Docker Engine version is configured correctly
+docker engine v26.1.4,Ensure that the Docker Engine version is updated to the latest stable version
+docker exec,Do not use --user=root option in docker exec commands
+docker exec privileged,Do not use docker exec with the --privileged option
+docker exec privileged,This practice could be insecure
+docker experimental,Ensure that experimental features are not enabled in production
+docker experimental,Ensure that experimental features are not implemented in production
+docker info,Step 1 - Find the total number of containers you have on the host: docker info --format '{{ .Containers }}
+docker info,Step 2 - Execute the commands below to find the total number of containers that are actually running or in the stopped state on the host. docker info --format '{{ .ContainersStopped }}' docker info --format '{{ .ContainersRunning }}
+docker iptables,Ensure Docker is allowed to make changes to iptables
+docker iptables,Ensure iptables rules are enabled before Docker starts
+docker logging,Ensure that there are audit rules for the Docker daemon
+docker logging,Verify that there are audit rules for the Docker daemon
+docker logging archiving,For example, you could ensure that these are rotated and archived periodically
+docker logging driver,Centralize, to the extent possible, audit log collection and retention across enterprise assets.
+docker logging driver,Establish and maintain an audit log management process that defines the enterprise’s logging requirements.
+docker logging driver,Set up the desired log driver following its documentation.
+docker logging rotation,Ensure that these are rotated and archived periodically
+docker logging rotation,For example, you could ensure that these are rotated and archived periodically
+docker run,Ensure that it is not used
+docker run --cap-add,Add required capabilities to the container
+docker run --cap-add,Ensure that it is not used
+docker run --cap-drop,Ensure it is not used
+docker run --cap-drop,Remove required capabilities from the container
+docker run --rm -it --security-opt=no-new-privileges nginx,docker run --rm -it --security-opt=no-new-privileges nginx
+docker security recommendations,Ensure that CPU priority is set appropriately on containers
+docker security recommendations,Ensure that docker exec commands are not used with the privileged option
+docker security recommendations,Ensure that the container's root filesystem is mounted as read only
+docker security recommendations,Ensure that the host's network namespace is not shared
+docker security recommendations,Ensure that the memory usage for containers is limited
+docker server certificate file,Ensure that the Docker server certificate file (the file that is passed along with the --tlscert parameter) is individual owned and group owned by root.
+docker server certificate file,Ensure that the Docker server certificate file (the file that is passed along with the --tlskey parameter) has permissions of 444 or more restrictive permissions.
+docker server certificate file,Ensure that the Docker server certificate file is protected from any tampering.
+docker server certificate file,Verify that the Docker server certificate file (the file that is passed along with the --tlscert parameter) has permissions of 444 or is set more restrictively.
+docker server certificate file,Verify that the Docker server certificate file has permissions of 444 or more restrictive permissions.
+docker server certificate file ownership,Ensure that the Docker server certificate file is individually owned and group owned by root.
+docker server certificate file ownership,Restrict administrator privileges to dedicated administrator accounts on enterprise assets.
+docker server certificate file ownership,This ensures that the Docker server certificate file cannot be modified by less privileged users.
+docker server certificate file ownership,You should verify that the Docker server certificate file (the file that is passed along with the --tlscert parameter) is individually owned and group owned by root.
+docker server certificate file permissions,Run the following command: chmod 444 <path to Docker server certificate file>.
+docker server certificate file permissions,Set the file permissions on the TLS CA file to 444 or more restrictively.
+docker server certificate key file,Ensure that the Docker server certificate key file (the file that is passed along with the --tlskey parameter) has permissions of 400
+docker server certificate key file,Ensure that the Docker server certificate key file (the file that is passed along with the --tlskey parameter) has permissions of 444 or more restrictive permissions.
+docker server certificate key file,Ensure that the Docker server certificate key file (the file that is passed along with the --tlskey parameter) is individually owned and group owned by root.
+docker server certificate key file,Ensure that the Docker server certificate key file is protected from any tampering or unneeded reads.
+docker service create,Ensure that it is not used
+docker service create,Ensure that the docker service command is used
+docker socket,Do not mount the Docker socket inside any containers.
+docker socket,Ensure that the Docker socket file permissions are set to 660 or more restrictively
+docker socket file,Ensure that the Docker socket file is owned by root and group owned by docker
+docker socket file,Maintain the integrity of the socket file
+docker socket file,The Docker socket file should be owned by root and group owned by docker
+docker socket file,The Docker socket file should have permissions of 660 or more restrictively
+docker socket file permissions,Ensure that the Docker socket file is owned by root and group owned by docker
+docker socket file permissions,Ensure that the Docker socket file permissions are 400
+docker swarm,For use if Docker Swarm will be enabled
+docker swarm init,If you are initializing a swarm, use the command below. docker swarm init --autolock
+docker swarm init,If you want to set --autolock on an existing swarm manager node, use the following command. docker swarm update --autolock
+docker swarm init,You should review whether you wish to run Docker swarm init --autolock.
+docker swarm leave,Ensure that, if applicable, an AppArmor Profile is enabled on a Docker engine instance.
+docker swarm leave,Uninstall or disable unnecessary services on enterprise assets and software, such as an unused file sharing service, web application module, or service function.
+docker swarm manager auto-lock,If you are initializing a swarm, use the command below. docker swarm init --autolock
+docker swarm manager auto-lock,If you are initializing a swarm, use the command below. If a key value is returned, it means that the swarm was initialized with the --autolock flag.
+docker swarm manager auto-lock,If you want to set --autolock on an existing swarm manager node, use the following command. docker swarm update --autolock
+docker swarm manager auto-lock,You should review whether you wish to run Docker swarm manager in auto-lock mode.
+docker swarm overlay network,Ensure that all Docker swarm overlay networks are encrypted
+docker swarm unlock-key,If you are initializing a swarm, use the command below. docker swarm init --autolock
+docker swarm unlock-key,You should run the command below to ensure that each overlay network has been encrypted.
+docker swarm update --autolock,If you want to set --autolock on an existing swarm manager node, use the following command. docker swarm update --autolock
+docker swarm update --autolock,You should review whether you wish to set --autolock on an existing swarm manager node.
+docker version,Ensure that the Docker version is up to date
+docker version,Monitor Docker versions regularly
+docker.daemon,Audit /run/containerd.0
+docker.daemon,Audit /var/lib/docker or data-root.0
+docker.daemon,Audit all Docker daemon activities
+docker.daemon,Profile Applicability: Level 1 - Docker - Linux
+docker.files,Configure the Docker daemon to use a different directory, using the data-root configuration option
+docker.files,Ensure that Docker exec commands are not used with the user=root option
+docker.files,Ensure that Docker files and directories are audited
+docker.files,Establish an Access Granting Process
+docker.files,Verify that there is an audit rule applied to the /var/lib/docker directory or data-root directory
+docker.service,Ensure that docker.service file permissions are appropriately set
+docker.service,Ensure that the docker.service file ownership is set to root:docker
+docker.service file,Ensure that the docker.service file ownership is set to root:docker
+docker.service file ownership,Ensure that docker.service file permissions are appropriately set
+docker.service file ownership,Ensure that the docker.service file ownership is set to root:root
+docker.services,Ensure that docker.service file permissions are appropriately set
+docker.services,Ensure that the docker.service file ownership is set to root:root
+docker.services,Establish and follow a process, preferably automated, for granting access to enterprise assets upon new hire, rights grant, or role change of a user.
+docker.sock,Audit containerd.sock, if applicable.
+docker.sock,Ensure that audit rule is added to /etc/audit/audit.rules
+docker.sock,Ensure that no containers mount docker.sock as a volume.
+docker.socket,Ensure that docker.socket file permissions are appropriately set
+docker.socket,Ensure that the Docker socket file is owned and group owned by root
+docker.socket,Ensure that the Docker socket file permissions are set to 660 or more restrictively
+docker.socket,Ensure that the docker.socket file is owned and group-owned by root
+docker.socket,Ensure that the docker.socket file ownership and group ownership are correctly set to root
+docker.socket,Ensure that the docker.socket file permissions are set to 644 or more restrictively
+docker.socket file,Ensure that the docker.socket file ownership is set to root:root
+docker.socket file,Ensure that the docker.socket file permissions are set to 644 or more restrictive
+docker0,Ensure that Docker's default bridge 'docker0' is not used
+docker_content_trust,Enable Content Trust in a bash shell
+docker_content_trust,Run the command below to ensure that Docker images have the appropriate HEALTHCHECK instruction configured.
+dockerfile,Ensure secrets are not stored in Dockerfiles.
+dockerfile,Ensure that COPY is used instead of ADD in Dockerfiles.
+dockerinfo,docker info --format='{{ .SecurityOptions }}
+dockerinfo,ps -ef | grep dockerd
+dockerinfo,To review the dockerd startup options, use:
+ensure that the containerd socket file ownership is set to root,root
+ensure that the daemon.json file ownership is set to root,root
+ensure that the docker server certificate file ownership is set to root,root
+ensure that the docker.socket file ownership is set to root,root
+ensure that the registry certificate file ownership is set to root,root
+ensure that the registry certificate key file ownership is set to root,root
+healthcheck,Add the HEALTHCHECK instruction to your Docker container images
+healthcheck,Follow the Docker documentation and rebuild your container images to include the HEALTHCHECK instruction
+host device access,Ensure that the default ulimit is overwritten at runtime if needed
+host device exposure,Do not directly expose host devices to containers
+host device exposure,Ensure that host devices are not directly exposed to containers
+host namespace,By default, containers connect to the Docker bridge when starting and do not run in the context of the host’s network stack. Selecting this option is potentially dangerous. It allows the container process to open reserved low numbered ports in the way that any other root process can. It also allows the container to access network services such as D-bus on the Docker host. A container process could potentially carry out undesired actions, such as shutting down the Docker host.
+host network namespace,The container is not placed inside a separate network stack
+host network namespace,The host's network namespace is not shared
+host process namespace,Container processes cannot see processes on the host system
+host process namespace,Ensure that the host's process namespace is not shared
+image scanning,Ensure images are scanned and rebuilt to include security patches
+image scanning,Ensure that images have been re-built ensuring that the latest version of the base images are used
+memory limit,Run the container with only as much memory as it requires by using the --memory argument.
+memory limit,Verify the memory settings by using the command below: docker ps --quiet --all | xargs docker inspect --format '{{ .Id }}: Memory={{ .HostConfig.Memory }}
+mount propagation mode,Do not use shared mount propagation mode unless explicitly needed
+mount propagation mode,Ensure mount propagation mode is not set to shared
+name,Audit Docker Files
+name,container auditing
+name,Container Isolation
+name,container pid namespace
+name,Container sprawl
+name,containerd
+name,containerd socket
+name,containerd-shim
+name,containerd-shim-v1
+name,containerd-shim-v2
+name,COPY is used instead of ADD in Dockerfiles
+name,CPU Priority
+name,daemon.json
+name,Default Value
+name,docker exec
+name,docker inspect --format '{{ .Id }}: RestartPolicyName={{ .HostConfig.RestartPolicy.Name }} MaximumRetryCount={{ .HostConfig.RestartPolicy.MaximumRetryCount }}
+name,docker ps --quiet --all
+name,docker socket
+name,docker TLS
+name,docker.service file ownership
+name,docker.service file permissions
+name,docker.socket file
+name,docker.socket file permissions
+name,iptables
+name,Memory Usage
+name,Network Security
+name,node certificates
+name,Page 1
+name,Page 164
+name,Page 165
+name,Page 166
+name,registry certificate file
+name,registry certificate key file
+name,Security Best Practices
+name,Security Configuration
+name,Security Controls
+name,Security Recommendations
+name,swarm services
+name: "docker ps --quiet --all,xargs docker inspect --format '{{ .Id }}: PidMode={{ .HostConfig.PidMode }}
+name: "docker ps --quiet --all,xargs docker inspect --format '{{ .Id }}: RestartPolicyName={{ .HostConfig.RestartPolicy.Name }} MaximumRetryCount={{ .HostConfig.RestartPolicy.MaximumRetryCount }}
+name: "run find / -perm /6000 -type f -exec chmod a-s {} \;,| true
+network bridge,Ensure all containers connected to the docker0 bridge drop NET_RAW capability
+network bridge,Restrict inter-container communication on the default network bridge
+network ports,Do not share the host's user namespaces with containers.
+network ports,Limit the number of ports that can be used.
+network traffic restriction,Ensure network traffic is restricted between containers on the default bridge (Manual)
+network traffic restriction,Restrict all inter-container communication.
+networkmode,By default, all containers on a Docker host share resources equally. By using the resource management capabilities of the Docker host, you can control the amount of memory that a container is able to use.
+node certificates,Currently, root CA certificates are not rotated automatically
+node certificates,Default Value: By default, node certificates are rotated automatically every 90 days
+node certificates,Rationale: Docker Swarm uses TLS for clustering operations between its nodes
+node certificates,References: 1. https://docs.docker.com/engine/reference/commandline/swarm_update/#exampl
+node certificates,Rotate swarm node certificates in line with your organizational security policy
+node certificates,You should establish a process for rotating them in line with your organizational security policy
+pids limit,Incorrect values might leave containers unusable.
+pids limit,Set the PIDs limit value as appropriate.
+port mapping,You should list all the running instances of containers and their associated port mappings by executing the command below: docker ps --quiet | xargs docker inspect --format '{{ .Id }}: Ports={{ .NetworkSettings.Ports }}' You should then review the list and ensure that all the ports mapped are in fact genuinely required by each container.
+privileged containers,Ensure that privileged containers are not used
+privileged containers,Ensure that the --privileged flag is not used
+privileged ports,Docker does, however, allow a container port to be mapped to a privileged port on the host if the user explicitly declares it.
+privileged ports,The privileged ports below 1024 are considered privileged ports.
+profile applicability,• Level 1 - Docker - Linux
+rationale: by default a container can use all of the memory on the host. you can use memory limit mechanisms to prevent a denial of service occurring where one container consumes all of the host’s resources and other containers on the same host are therefore not able to function. having no limit on memory usage can lead to issues where one container can easily make the whole system unstable and as a result unusable. impact: if correct memory limits are not set on each container, one process can expand its usage and cause other containers to run out of resources. audit: you should run the following command: docker ps --quiet --all,xargs docker inspect --format '{{ .Id }}: Memory={{.HostConfig.Memory }}' If this command returns 0, it means that memory limits are not in place; if it returns a non-zero value other than 0, it means they are in place. Remediation: You should run the container with only as much memory as it requires by using the --memory argument. For example, you could run a container using the command below: docker run -d --memory 256m centos sleep 1000
+readonlyrootfs,Enable use --tmpfs for temporary file writes to /tmp
+readonlyrootfs,Use Docker shared data volumes for persistent data writes
+registry certificate file,Ensure that registry certificate file ownership is set to root:root
+registry certificate file,Ensure that registry certificate file permissions are set to 444 or more restrictively
+secrets management,You should ensure that the Dockerfile for each container image only exposes needed ports. You can also completely ignore the list of ports defined in the Dockerfile by NOT using -P (UPPERCASE) or the --publish-all flag when starting the container. USE -p (lowercase) or --publish flag to explicitly define the ports that you need for a particular container instance.
+secure configuration process,Establish and Maintain a Secure Configuration Process
+secure configuration process,Review and update documentation annually, or when significant enterprise changes occur that could impact this Safeguard.
+secure registry,Ensure that all registries are secure
+secure registry,Ensure that insecure registries are not used
+segmentation,Segment the network based on sensitivity.
+segmentation,Segment the network based on the label or classification level of the information stored on the servers.
+setuid and setgid permissions,Ensure that setuid and setgid permissions are removed
+setuid and setgid permissions,Remove setuid and setgid permissions in the images
+swarm manager auto-lock key,Audit: Run one of the commands below and ensure that the node certificate Expiry Duration is set as appropriate
+swarm manager auto-lock key,Description: You should rotate the swarm manager auto-lock key periodically
+swarm manager auto-lock key,Ensure that the swarm manager auto-lock key is rotated periodically
+swarm manager auto-lock key,Impact: None
+swarm manager auto-lock key,Profile Applicability: Level 1 - Docker Swarm
+swarm manager auto-lock key,Rationale: The swarm manager auto-lock key is not automatically rotated
+swarm manager auto-lock key,Remediation: You should run the command to rotate a certificate
+swarm service,By default, Docker swarm services listen on all interfaces on the host
+swarm service,Ensure that swarm services are bound to a specific host interface
+systemctl restart auditd,By default, Docker related files and directories are not audited. The file /usr/bin/containerd may not be present on the system and in that case, this recommendation is not applicable.
+systemctl restart auditd,Default Value:
+tls ca certificate file,Ensure that the TLS CA certificate file is protected from tampering.
+tls ca certificate file,Verify that the TLS CA certificate file is individually owned and group owned by root.
+tls ca certificate file permissions,This ensures that the TLS CA certificate file is protected from any tampering.
+tls ca certificate file permissions,You should verify that the TLS CA certificate file (the file that is passed along with the --tlscert parameter) has permissions of 444 or is set more restrictively.
+user namespace support,Enable user namespace support
+user namespace support,Utilize container user to host user re-mapping
+user namespaces,Do not share the host’s user namespaces with containers.
+user namespaces,Ensure that user namespaces are not shared between host and containers.
+user namespaces,Share the host's user namespaces with containers.
+user namespaces,User namespaces ensure that a root process inside the container will be mapped to a non-root process outside the container.
+userland-proxy,Disable the userland proxy service on startup
+userland-proxy,Ensure that the --userland-proxy parameter is set to false
+utsmode,Ensure that the UTS namespace is not shared with the host
+utsmode,The UTS namespace should not be shared with the host
+v8,Conduct general computing activities, such as internet browsing, email, and productivity suite use, from the user’s primary, non-privileged account.
+v8,Ensure that the Containerd socket file is owned by root and group owned by root
+v8,Ensure that the Docker socket file has permissions of 660 or are configured more restrictively
+v8,Ensure that the Docker socket file is owned and group owned by root
+v8,Restrict Administrator Privileges to Dedicated Administrator Accounts
+v8,Restrict administrator privileges to dedicated administrator accounts on enterprise assets.
+version control,Ensure network traffic is restricted between containers on the default bridge (Manual)
+version control,Establish and Maintain a Secure Configuration Process
