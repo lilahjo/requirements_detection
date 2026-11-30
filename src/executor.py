@@ -1,6 +1,7 @@
-###Task 3: Executor.
-###Input: Outputed text files from comparator
-###Expected Output: A CSV file containg data related to the following headers: FilePath, DefaultSeverity, RULEID, COUNT
+"""Task 3: Executor.
+Input: Text files produced by Comparator.py
+Expected Output: CSV file summarising Hadolint findings
+
 Pipeline position
 
 Task 1 (Extractor)  -> two YAML files of key data elements (KDEs)
@@ -26,7 +27,8 @@ from pathlib import Path
 
 import pandas as pd
 
-# Initialized Constants (used in multiple functions)
+# Constants strings
+
 # Exact sentences the Task 2 Comparator writes when nothing differs.
 NO_DIFF_NAMES = "NO DIFFERENCES IN REGARDS TO ELEMENT NAMES"
 NO_DIFF_REQS = "NO DIFFERENCES IN REGARDS TO ELEMENT REQUIREMENTS"
@@ -38,9 +40,7 @@ NO_DIFF_FOUND = "NO DIFFERENCES FOUND"
 # Task 2 line, e.g. the line
 #     user privileges,Ensure a user for the container has been created
 # contains the word "user", so it maps to DL3002 (last USER should not be root).
-# This is a starting point; check each ID against the Hadolint rule list
-# (github.com/hadolint/hadolint, "Rules" section) and extend it using the
-# real differences your Comparator produces.
+
 RULE_KEYWORDS = {
     "user":       ["DL3002"],                    # last USER should not be root
     "root":       ["DL3002"],
@@ -61,8 +61,7 @@ RULE_KEYWORDS = {
     "maintainer": ["DL4000"],                    # MAINTAINER is deprecated
 }
 
-# Used only when differences exist but no keyword matched, so the rules file
-# is never empty. Change or remove this if your group prefers another behaviour.
+# Used only when differences exist
 DEFAULT_RULES = ["DL3002", "DL3006", "DL3007", "DL3008", "DL3020"]
 
 # A rule ID looks like DL3002 (Hadolint) or SC2086 (ShellCheck, run inside Hadolint).
@@ -74,9 +73,8 @@ DF_COLUMNS = ["FilePath", "DefaultSeverity", "RULEID", "Line", "Message"]
 CSV_HEADERS = ["FilePath", "DefaultSeverity", "RULEID", "COUNT"]
 
 
-
-# SUpport helper functions
-# Claude code used to implement helper functions that make main functions clear and readable
+# Heper functions to keep main functions clean and readable
+# Claude code used to produce helper function to simplify main functions
 
 def _read_clean_lines(path):
     """Return the non-empty, whitespace-stripped lines of a text file."""
@@ -169,9 +167,8 @@ def _hadolint_command(root, relative_path):
                        "Install Hadolint, or start Docker Desktop.")
 
 
-# --------------------------------------------------------------------------
+
 # Function 1: read the two TEXT files from Task 2
-# --------------------------------------------------------------------------
 
 def read_diff_files(names_path, reqs_path):
     """Load the Task 2 element-name file and element-requirement file.
@@ -184,9 +181,8 @@ def read_diff_files(names_path, reqs_path):
     return names_lines, reqs_lines
 
 
-# --------------------------------------------------------------------------
+
 # Function 2: decide whether anything differs and map it to Hadolint rules
-# --------------------------------------------------------------------------
 
 def determine_rules(names_lines, reqs_lines, out_path):
     """Write the rules TEXT file and return its path.
@@ -211,7 +207,6 @@ def determine_rules(names_lines, reqs_lines, out_path):
     with open(out_path, "w", encoding="utf-8") as handle:
         handle.write("\n".join(output_lines) + "\n")
     return out_path
-
 
 # Function 3: run Hadolint and return a pandas DataFrame
 
@@ -240,7 +235,7 @@ def run_hadolint(dockerfiles_path, rules_path):
             result = subprocess.run(command, cwd=str(root),
                                     capture_output=True, text=True)
 
-            # Hadolint exits 1 when it has findings, so not a failure.
+            # Hadolint exits 1 when it has findings, so that is not a failure.
             # No JSON plus a bad exit code (Docker not running, bad flag)
             # is a real failure.
             if not result.stdout.strip():
@@ -265,9 +260,8 @@ def run_hadolint(dockerfiles_path, rules_path):
     return pd.DataFrame(rows, columns=DF_COLUMNS)
 
 
-# --------------------------------------------------------------------------
+
 # Function 4: write the CSV report
-# --------------------------------------------------------------------------
 
 def write_csv(df, out_path):
     """Write FilePath,DefaultSeverity,RULEID,COUNT to out_path; return the path."""
@@ -285,9 +279,9 @@ def write_csv(df, out_path):
     return out_path
 
 
-# --------------------------------------------------------------------------
-# PyInstaller binary 
-# --------------------------------------------------------------------------
+
+# the PyInstaller binary
+
 
 def run_executor(names_path, reqs_path, dockerfiles_zip,
                  rules_out="outputs/task3-rules.txt",
@@ -297,4 +291,5 @@ def run_executor(names_path, reqs_path, dockerfiles_zip,
     rules_path = determine_rules(names_lines, reqs_lines, rules_out)
     df = run_hadolint(dockerfiles_zip, rules_path)
     return write_csv(df, csv_out)
+
 
