@@ -1,0 +1,580 @@
+element1:
+  name: /etc/default/docker file
+  requirements:
+  - Ensure that ownership and group-ownership is correctly set to root
+  - Ensure that the file is writeable only by root
+element2:
+  name: /etc/default/docker file permissions
+  requirements:
+  - Ensure that the file permissions are set to 644 or more restrictively
+element3:
+  name: /etc/docker directory
+  requirements:
+  - Ensure that /etc/docker directory permissions are set to 755 or more restrictively
+  - Ensure that /etc/docker directory permissions are appropriately set
+element4:
+  name: /etc/sysconfig/docker file
+  requirements:
+  - Ensure that the file permissions are set to 644 or more restrictively
+element5:
+  name: /etc/sysconfig/docker file permissions
+  requirements:
+  - Ensure that the file permissions are set to 644 or more restrictively
+element6:
+  name: apparmor profile
+  requirements:
+  - Enable anti-exploitation features on enterprise assets and software, where possible,
+    such as Microsoft® Data Execution Prevention (DEP), Windows® Defender Exploit
+    Guard (WDEG), or Apple® System Integrity Protection (SIP) and Gatekeeper.
+  - Set the SELinux State. Set the SELinux Policy. Create or import a SELinux policy
+    template for Docker containers.
+  - Start Docker in daemon mode with SELinux enabled.
+element7:
+  name: audit.rules
+  requirements:
+  - 'Add the line below to the /etc/audit/audit.rules file:'
+  - -w /etc/sysconfig/docker -k docker
+  - Then restart the audit daemon.
+element8:
+  name: audit.rules.d/audit.rules
+  requirements:
+  - 'Add the line below to the /etc/audit/rules.d/audit.rules file: -w /var/run/docker.sock
+    -k docker'
+  - Then restart the audit daemon.
+element9:
+  name: auditctl
+  requirements:
+  - You should verify that there is an audit rule corresponding to /usr/bin/containerd-shim-runc-v1
+    file.
+  - Then restart the audit daemon.
+element10:
+  name: base device size
+  requirements:
+  - Ensure base device size is not changed until needed
+  - Carefully choose the base device size
+element11:
+  name: cgroup usage
+  requirements:
+  - Ensure that Docker's default bridge 'docker0' is not used
+  - Ensure that the host's user namespaces are not shared
+  - Ensure that the Docker socket is not mounted inside any containers
+element12:
+  name: cis build kits
+  requirements:
+  - CIS Build Kits, or internally developed remediation methods should never be applied
+    to production systems without proper testing.
+  - 'Proper testing consists of the following: - Understand the configuration (including
+    installed applications) of the targeted systems. Various parts of the organization
+    may need different configurations (e.g., software developers vs standard office
+    workers). - Read the Impact section of the given Recommendation to help determine
+    if there might be an issue with the targeted systems. - Test the configuration
+    changes with representative lab system(s). If issues arise during testing, they
+    can be resolved prior to deploying to any production systems. - When testing is
+    complete, initially deploy to a small sub-set of production systems and monitor
+    closely for issues. If there are issues, they can be resolved prior to deploying
+    more broadly. - When the initial deployment above is completes successfully, iteratively
+    deploy to additional systems and monitor closely for issues. Repeat this process
+    until the full deployment is complete.'
+element13:
+  name: cis controls
+  requirements:
+  - 'Controls: Version Control IG 1 IG 2 IG 3 v8'
+  - Version Control IG 1 IG 2 IG 3 v8
+element14:
+  name: cis docker benchmark
+  requirements:
+  - Ensure that a user for the container has been created
+  - Ensure that docker exec commands are not used with the user=root option
+element15:
+  name: container health check
+  requirements:
+  - Use the --health-cmd parameter at container runtime to check container health
+  - If the container image does not have an HEALTHCHECK instruction defined, use the
+    --health-cmd parameter at container runtime to check container health.
+element16:
+  name: container host hardening
+  requirements:
+  - Ensure the container host has been Hardened (Manual)
+  - Profile Applicability - Level 1 - Docker - Linux
+  - 'Description: A container host is able to run one or more containers.'
+  - 'Rationale: You should follow infrastructure security best practices and harden
+    your host OS.'
+  - Not hardening the host system could lead to security exposures and breaches.
+  - 'Audit: Ensure that the host specific security guidelines are followed. Ask the
+    system administrators which security benchmark the current host system should
+    currently be compliant with and check that security standards associated with
+    this standard are currently in place.'
+  - 'Remediation: You may consider various CIS Security Benchmarks for your container
+    host.'
+  - 'Default Value: By default, the host has factory setting and is not hardened.'
+  - 'References: 1. https://docs.docker.com/engine/security/ 2. https://www.cisecurity.org/cis-benchmarks/'
+element17:
+  name: container image sprawl
+  requirements:
+  - Avoid keeping a large number of container images on the same host.
+  - Use only tagged images as appropriate.
+element18:
+  name: container on-failure restart policy
+  requirements:
+  - Ensure that the 'on-failure' container restart policy is set to '5
+  - Limit the restart attempts to 5
+element19:
+  name: container port mapping
+  requirements:
+  - Ensure that mapping a container port to a privileged host port is not allowed
+  - Ensure that only needed ports are open on the container
+element20:
+  name: container privileged flag
+  requirements:
+  - Restrict administrator privileges to dedicated administrator accounts on enterprise
+    assets.
+  - You should not allow sensitive host system directories such as those listed below
+    to be mounted as container volumes, especially in read-write mode.
+element21:
+  name: container root filesystem
+  requirements:
+  - Ensure that the container's root filesystem is mounted as read-only
+  - Enabling this option forces containers at runtime to explicitly define their data
+    writing strategy to persist or not persist their data.
+element22:
+  name: container sprawl
+  requirements:
+  - 'You should periodically check your container inventory on each host and clean
+    up containers which are not in active use with the command below: docker container
+    prune'
+element23:
+  name: container unnecessary packages
+  requirements:
+  - Ensure that unnecessary packages are not installed in the container
+  - Ensure that containers have as small a footprint as possible
+element24:
+  name: container user
+  requirements:
+  - Ensure that a user for the container has been created
+  - Ensure only trusted users are allowed to control Docker daemon
+  - Ensure auditing is configured for the Docker daemon
+  - Ensure that docker exec commands are not used with the user=root option
+  - Ensure that containers use only trusted base images
+  - Ensure that unnecessary packages are not installed in the container
+  - Ensure images are scanned and rebuilt to include security patches
+element25:
+  name: containerd
+  requirements:
+  - Audit /usr/bin/containerd if applicable.
+  - 'Rationale: As well as auditing the normal Linux file system and system calls,
+    you should audit all Docker related files and directories.'
+  - 'Impact: Auditing can generate large log files. You should ensure that these are
+    rotated and archived periodically.'
+  - A separate partition should also be created for audit logs to avoid filling up
+    any other critical partition.
+element26:
+  name: containerd socket file permissions
+  requirements:
+  - Verify that the Containerd socket file has permissions of 660 or are configured
+    more restrictively
+  - Set the file permissions of the Containerd socket file to 660
+element27:
+  name: controlled use of administrative privileges
+  requirements:
+  - Controlled Use of Administrative Privileges
+  - Ensure network traffic is restricted between containers on the default bridge
+    (Manual)
+element28:
+  name: copy
+  requirements:
+  - Ensure that COPY is used instead of ADD in Dockerfiles
+  - Ensure secrets are not stored in Dockerfiles
+element29:
+  name: daemon.json
+  requirements:
+  - Ensure that the daemon.json file permissions are set to 644 or more restrictively
+  - Ensure that the daemon.json file is owned and group owned by root
+element30:
+  name: data access control lists
+  requirements:
+  - Configure data access control lists based on a user’s need to know
+  - Apply data access control lists, also known as access permissions, to local and
+    remote file systems, network share, claims, application, or database specific
+    access control lists.
+element31:
+  name: devicemapper
+  requirements:
+  - Ensure devicemapper storage driver is not used
+  - Ensure devicemapper is not used as storage driver
+element32:
+  name: docker config.toml
+  requirements:
+  - Audit /etc/containerd/config.toml
+  - Ensure that the Docker daemon runs with root privileges
+  - Ensure that the Docker daemon's behavior depends on some key files and directories
+element33:
+  name: docker container prune
+  requirements:
+  - 'You should periodically check your container inventory on each host and clean
+    up containers which are not in active use with the command below: docker container
+    prune'
+element34:
+  name: docker content trust
+  requirements:
+  - Ensure Content Trust is enabled
+  - Execute the echo command to verify content trust
+element35:
+  name: docker daemon
+  requirements:
+  - Ensure that the Docker daemon runs as root
+  - Ensure that the Docker daemon is owned by root
+element36:
+  name: docker daemon access
+  requirements:
+  - Ensure only trusted users are allowed to control Docker daemon
+  - Remove any untrusted users from the docker group
+element37:
+  name: docker daemon auditing
+  requirements:
+  - Ensure auditing is configured for the Docker daemon
+  - Ensure auditing is configured for Docker files and directories
+element38:
+  name: docker daemon configuration files
+  requirements:
+  - Ensure that the docker.service file ownership is set to root:root
+  - Ensure that the docker.service file permissions are appropriately set
+element39:
+  name: docker exec
+  requirements:
+  - Do not use --user=root option in docker exec commands
+element40:
+  name: docker info
+  requirements:
+  - 'Step 1 - Find the total number of containers you have on the host: docker info
+    --format ''{{ .Containers }}'
+  - Step 2 - Execute the commands below to find the total number of containers that
+    are actually running or in the stopped state on the host. docker info --format
+    '{{ .ContainersStopped }}' docker info --format '{{ .ContainersRunning }}
+element41:
+  name: docker iptables
+  requirements:
+  - Ensure Docker is allowed to make changes to iptables
+  - Ensure iptables rules are enabled before Docker starts
+element42:
+  name: docker logging driver
+  requirements:
+  - Set up the desired log driver following its documentation.
+  - Establish and maintain an audit log management process that defines the enterprise’s
+    logging requirements.
+  - Centralize, to the extent possible, audit log collection and retention across
+    enterprise assets.
+element43:
+  name: docker network
+  requirements:
+  - Follow the Docker documentation and set up a user-defined network.
+  - All containers should be run in this network.
+element44:
+  name: docker run
+  requirements:
+  - Ensure that it is not used
+element45:
+  name: docker run --cap-add
+  requirements:
+  - Add required capabilities to the container
+  - Ensure that it is not used
+element46:
+  name: docker run --cap-drop
+  requirements:
+  - Remove required capabilities from the container
+  - Ensure it is not used
+element47:
+  name: docker server certificate file
+  requirements:
+  - Verify that the Docker server certificate file (the file that is passed along
+    with the --tlscert parameter) has permissions of 444 or is set more restrictively.
+  - Verify that the Docker server certificate file has permissions of 444 or more
+    restrictive permissions.
+element48:
+  name: docker server certificate file ownership
+  requirements:
+  - Ensure that the Docker server certificate file is individually owned and group
+    owned by root.
+  - Restrict administrator privileges to dedicated administrator accounts on enterprise
+    assets.
+element49:
+  name: docker server certificate file permissions
+  requirements:
+  - Set the file permissions on the TLS CA file to 444 or more restrictively.
+  - 'Run the following command: chmod 444 <path to Docker server certificate file>.'
+element50:
+  name: docker service create
+  requirements:
+  - Ensure that the docker service command is used
+  - Ensure that it is not used
+element51:
+  name: docker socket file
+  requirements:
+  - Ensure that the Docker socket file is owned by root and group owned by docker
+  - Maintain the integrity of the socket file
+element52:
+  name: docker socket file permissions
+  requirements:
+  - Ensure that the Docker socket file permissions are 400
+  - Ensure that the Docker socket file is owned by root and group owned by docker
+element53:
+  name: docker swarm leave
+  requirements:
+  - Uninstall or disable unnecessary services on enterprise assets and software, such
+    as an unused file sharing service, web application module, or service function.
+  - Ensure that, if applicable, an AppArmor Profile is enabled on a Docker engine
+    instance.
+element54:
+  name: docker swarm overlay network
+  requirements:
+  - Ensure that all Docker swarm overlay networks are encrypted
+element55:
+  name: docker.daemon
+  requirements:
+  - Audit all Docker daemon activities
+  - 'Profile Applicability: Level 1 - Docker - Linux'
+  - Audit /run/containerd.0
+  - Audit /var/lib/docker or data-root.0
+element56:
+  name: docker.files
+  requirements:
+  - Establish an Access Granting Process
+  - Ensure that Docker exec commands are not used with the user=root option
+  - Ensure that Docker files and directories are audited
+  - Verify that there is an audit rule applied to the /var/lib/docker directory or
+    data-root directory
+  - Configure the Docker daemon to use a different directory, using the data-root
+    configuration option
+element57:
+  name: docker.service
+  requirements:
+  - Ensure that the docker.service file ownership is set to root:docker
+  - Ensure that docker.service file permissions are appropriately set
+element58:
+  name: docker.service file
+  requirements:
+  - Ensure that the docker.service file ownership is set to root:root
+  - Ensure that docker.service file permissions are appropriately set
+element59:
+  name: docker.service file ownership
+  requirements:
+  - Ensure that the docker.service file ownership is set to root:root
+  - Ensure that docker.service file permissions are appropriately set
+element60:
+  name: docker.services
+  requirements:
+  - Establish and follow a process, preferably automated, for granting access to enterprise
+    assets upon new hire, rights grant, or role change of a user.
+  - Ensure that the docker.service file ownership is set to root:root
+  - Ensure that docker.service file permissions are appropriately set
+element61:
+  name: docker.sock
+  requirements:
+  - Audit containerd.sock, if applicable.
+  - Audit docker.sock, if applicable.
+  - Ensure that no containers mount docker.sock as a volume.
+element62:
+  name: docker.socket
+  requirements:
+  - Ensure that the docker.socket file ownership and group ownership are correctly
+    set to root
+  - Ensure that the docker.socket file is owned and group-owned by root
+  - Ensure that the docker.socket file permissions are set to 644 or more restrictively
+  - Ensure that docker.socket file permissions are appropriately set
+  - Ensure that the Docker socket file permissions are set to 660 or more restrictively
+  - Ensure that the Docker socket file is owned and group owned by root
+element63:
+  name: docker0
+  requirements:
+  - Ensure that Docker's default bridge 'docker0' is not used
+element64:
+  name: dockerfile
+  requirements:
+  - Ensure that COPY is used instead of ADD in Dockerfiles
+  - Ensure secrets are not stored in Dockerfiles
+element65:
+  name: ensure that the containerd socket file ownership is set to root
+  requirements:
+  - root
+element66:
+  name: ensure that the daemon.json file ownership is set to root
+  requirements:
+  - root
+element67:
+  name: ensure that the docker server certificate file ownership is set to root
+  requirements:
+  - root
+element68:
+  name: ensure that the docker.service file ownership is set to root
+  requirements:
+  - root
+element69:
+  name: ensure that the registry certificate file ownership is set to root
+  requirements:
+  - root
+element70:
+  name: ensure that the registry certificate key file ownership is set to root
+  requirements:
+  - root
+element71:
+  name: host device access
+  requirements:
+  - Ensure that the default ulimit is overwritten at runtime if needed
+element72:
+  name: host namespace
+  requirements:
+  - By default, containers connect to the Docker bridge when starting and do not run
+    in the context of the host’s network stack. Selecting this option is potentially
+    dangerous. It allows the container process to open reserved low numbered ports
+    in the way that any other root process can. It also allows the container to access
+    network services such as D-bus on the Docker host. A container process could potentially
+    carry out undesired actions, such as shutting down the Docker host.
+element73:
+  name: memory limit
+  requirements:
+  - Run the container with only as much memory as it requires by using the --memory
+    argument.
+  - 'Verify the memory settings by using the command below: docker ps --quiet --all
+    | xargs docker inspect --format ''{{ .Id }}: Memory={{ .HostConfig.Memory }}'
+element74:
+  name: name
+  requirements:
+  - docker.service file
+  - Dockerfile
+  - Audit Docker Files
+  - container user
+  - COPY is used instead of ADD in Dockerfiles
+  - Default Value
+  - Page 164
+  - Page 165
+  - Page 166
+  - Page 1
+  - container pid namespace
+  - docker ps --quiet --all
+  - 'docker inspect --format ''{{ .Id }}: RestartPolicyName={{ .HostConfig.RestartPolicy.Name
+    }} MaximumRetryCount={{ .HostConfig.RestartPolicy.MaximumRetryCount }}'
+  - daemon.json
+  - containerd socket
+  - docker exec
+  - swarm services
+  - node certificates
+  - docker TLS
+  - containerd
+  - containerd-shim
+  - containerd-shim-v1
+  - containerd-shim-v2
+  - container auditing
+  - Container sprawl
+  - Security Configuration
+  - Network Security
+  - Container Isolation
+  - Security Best Practices
+  - Security Controls
+  - Security Recommendations
+  - iptables
+  - registry certificate file
+  - registry certificate key file
+  - docker socket
+element75:
+  name: 'name: "docker ps --quiet --all'
+  requirements:
+  - 'xargs docker inspect --format ''{{ .Id }}: RestartPolicyName={{ .HostConfig.RestartPolicy.Name
+    }} MaximumRetryCount={{ .HostConfig.RestartPolicy.MaximumRetryCount }}'
+  - 'xargs docker inspect --format ''{{ .Id }}: PidMode={{ .HostConfig.PidMode }}'
+element76:
+  name: 'name: "run find / -perm /6000 -type f -exec chmod a-s {} \;'
+  requirements:
+  - '| true'
+element77:
+  name: network traffic restriction
+  requirements:
+  - Ensure network traffic is restricted between containers on the default bridge
+    (Manual)
+  - Restrict all inter-container communication.
+element78:
+  name: networkmode
+  requirements:
+  - By default, all containers on a Docker host share resources equally. By using
+    the resource management capabilities of the Docker host, you can control the amount
+    of memory that a container is able to use.
+element79:
+  name: port mapping
+  requirements:
+  - 'You should list all the running instances of containers and their associated
+    port mappings by executing the command below: docker ps --quiet | xargs docker
+    inspect --format ''{{ .Id }}: Ports={{ .NetworkSettings.Ports }}'' You should
+    then review the list and ensure that all the ports mapped are in fact genuinely
+    required by each container.'
+element80:
+  name: readonlyrootfs
+  requirements:
+  - Enable use --tmpfs for temporary file writes to /tmp
+  - Use Docker shared data volumes for persistent data writes
+element81:
+  name: secrets management
+  requirements:
+  - You should ensure that the Dockerfile for each container image only exposes needed
+    ports. You can also completely ignore the list of ports defined in the Dockerfile
+    by NOT using -P (UPPERCASE) or the --publish-all flag when starting the container.
+    USE -p (lowercase) or --publish flag to explicitly define the ports that you need
+    for a particular container instance.
+element82:
+  name: secure configuration process
+  requirements:
+  - Establish and Maintain a Secure Configuration Process
+  - Review and update documentation annually, or when significant enterprise changes
+    occur that could impact this Safeguard.
+element83:
+  name: setuid and setgid permissions
+  requirements:
+  - Ensure that setuid and setgid permissions are removed
+  - Remove setuid and setgid permissions in the images
+element84:
+  name: swarm manager auto-lock key
+  requirements:
+  - Rotate the swarm manager auto-lock key periodically
+  - Ensure that the swarm manager auto-lock key is rotated periodically
+element85:
+  name: systemctl restart auditd
+  requirements:
+  - 'Default Value:'
+  - By default, Docker related files and directories are not audited. The file /usr/bin/containerd
+    may not be present on the system and in that case, this recommendation is not
+    applicable.
+element86:
+  name: tls ca certificate file
+  requirements:
+  - Verify that the TLS CA certificate file is individually owned and group owned
+    by root.
+  - Ensure that the TLS CA certificate file is protected from tampering.
+element87:
+  name: user namespace support
+  requirements:
+  - Enable user namespace support
+  - Utilize container user to host user re-mapping
+element88:
+  name: user namespaces
+  requirements:
+  - Ensure that user namespaces are not shared between host and containers.
+  - Do not share the host’s user namespaces with containers.
+element89:
+  name: userland-proxy
+  requirements:
+  - Disable the userland proxy service on startup
+  - Ensure that the --userland-proxy parameter is set to false
+element90:
+  name: utsmode
+  requirements:
+  - Ensure that the UTS namespace is not shared with the host
+  - The UTS namespace should not be shared with the host
+element91:
+  name: v8
+  requirements:
+  - Ensure that the Docker socket file has permissions of 660 or are configured more
+    restrictively
+  - Ensure that the Docker socket file is owned and group owned by root
+element92:
+  name: version control
+  requirements:
+  - Establish and Maintain a Secure Configuration Process
+  - Ensure network traffic is restricted between containers on the default bridge
+    (Manual)

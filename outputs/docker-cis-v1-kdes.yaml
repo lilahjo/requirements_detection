@@ -1,0 +1,496 @@
+element1:
+  name: audit log
+  requirements:
+  - You should verify that there is an audit rule associated with the /etc/docker/daemon.json
+    file.
+  - You should add a rule for /etc/containerd/config.toml file.
+  - Audit /usr/bin/containerd-shim-runc-v1 if applicable.
+  - Audit /usr/bin/runc if applicable
+element2:
+  name: audit rule
+  requirements:
+  - Add a rule for /usr/bin/containerd-shim-runc-v1 file.
+  - Add a rule for /usr/bin/runc file.
+element3:
+  name: audit.rules
+  requirements:
+  - Add a rule for /etc/audit/audit.rules
+  - Audit /etc/default/docker
+element4:
+  name: auditctl -l
+  requirements:
+  - grep /etc/docker
+element5:
+  name: cis controls
+  requirements:
+  - Version Control IG 1 IG 2 IG 3
+  - 'Rationale: The swarm manager auto-lock key is not automatically rotated'
+  - 'Impact: None'
+  - 'Audit: Run one of the commands below and ensure that the node certificate Expiry
+    Duration is set as appropriate'
+  - None
+element6:
+  name: container auditing
+  requirements:
+  - Ensure auditing is configured for the Docker daemon
+  - Ensure auditing is configured for Docker files and directories
+element7:
+  name: container image configuration
+  requirements:
+  - Ensure that only verified packages are installed in the container
+  - Ensure that content trust for Docker is Enabled
+  - Ensure that HEALTHCHECK instructions have been added to container images
+element8:
+  name: container live-restore
+  requirements:
+  - Enable full support of daemon-less containers within Docker
+  - Ensure that Docker does not stop containers on shutdown or restore
+  - Ensure that it properly reconnects to the container when restarted
+element9:
+  name: container restricted privileges
+  requirements:
+  - Restrict the container from acquiring additional privileges via suid or sgid bits.
+  - Ensure that the no_new_priv bit is set in the kernel.
+element10:
+  name: container runtime configuration
+  requirements:
+  - Ensure that swarm mode is not enabled, if not needed
+  - Ensure that Docker engine instance will not listen on any network ports
+  - Ensure that swarm mode is not Enabled, if not needed
+  - Ensure that AppArmor Profile is enabled
+  - Ensure that SELinux security options are set
+  - Ensure that Linux kernel capabilities are restricted within containers
+  - Ensure that privileged containers are not used
+element11:
+  name: container security operations
+  requirements:
+  - Ensure that update instructions are not used alone in Dockerfiles
+  - Ensure that only verified packages are installed
+element12:
+  name: container security options
+  requirements:
+  - Ensure that, if applicable, SELinux security options are set
+  - Ensure that Docker daemon --selinux-enabled is used
+element13:
+  name: container sprawl
+  requirements:
+  - You should not keep a large number of containers on the same host.
+  - The flexibility of containers makes it easy to run multiple instances of applications
+    and therefore indirectly leads to Docker images that can exist at varying security
+    patch levels.
+element14:
+  name: container traffic binding
+  requirements:
+  - Ensure that incoming container traffic is bound to a specific host interface
+  - By default, Docker containers can make connections to the outside world
+  - You should only allow container services to be contacted through a specific external
+    interface on the host machine
+element15:
+  name: container user
+  requirements:
+  - Ensure that a user for the container has been created
+  - Ensure that docker exec commands are not used with the user=root option
+element16:
+  name: containerd.sock
+  requirements:
+  - Audit containerd.sock
+  - Ensure that the Docker --containerd option is used
+element17:
+  name: copy
+  requirements:
+  - Ensure that COPY is used instead of ADD in Dockerfiles.
+  - Ensure secrets are not stored in Dockerfiles.
+element18:
+  name: copy instruction
+  requirements:
+  - Use the COPY instruction instead of the ADD instruction in the Dockerfile
+  - Use COPY rather than ADD instructions in Dockerfiles
+element19:
+  name: daemon.json
+  requirements:
+  - Ensure that the daemon.json file individual ownership and group ownership is correctly
+    set to root, if it is in use.
+  - Ensure that the file is owned and group owned by root to ensure it can not be
+    modified by less privileged users.
+  - Configure data access control lists
+  - Ensure that the /etc/default/docker file ownership is set to root:root
+  - Ensure that the /etc/default/docker file permissions are set to 644 or more restrictively
+  - Ensure that the daemon.json file ownership is set to root:root
+  - Ensure that daemon.json file permissions are set to 644 or more restrictive
+element20:
+  name: default ulimit
+  requirements:
+  - Ensure the default ulimit is configured appropriately
+  - Set the default ulimit for the Docker daemon
+  - Define a default ulimit as is needed in your environment.
+  - Ensure that the setting is appropriate.
+element21:
+  name: description
+  requirements:
+  - By default, all containers on a Docker host share resources equally. By using
+    the resource management capabilities of the Docker host, you can control the amount
+    of memory that a container is able to use.
+element22:
+  name: docker - linux level 1
+  requirements:
+  - Be practical and prudent; provide a clear security benefit; and not inhibit the
+    utility of the technology beyond acceptable means.
+  - Be intended for environments or use cases where security is paramount.
+  - Acts as defense in depth measure
+  - May negatively inhibit the utility or performance of the technology
+element23:
+  name: docker - linux level 2
+  requirements:
+  - Are intended for environments or use cases where security is paramount.
+  - Acts as defense in depth measure
+  - May negatively inhibit the utility or performance of the technology
+element24:
+  name: docker authorization plugin
+  requirements:
+  - Install/Create an authorization plugin
+  - Configure the authorization policy as desired
+  - Start the docker daemon as below
+element25:
+  name: docker container user
+  requirements:
+  - Ensure that a user for the container has been created
+  - Ensure that docker exec commands are not used with the user=root option
+element26:
+  name: docker daemon auditing
+  requirements:
+  - Ensure that there are audit rules for the Docker daemon
+  - Verify that there are audit rules for the Docker daemon
+element27:
+  name: docker daemon configuration
+  requirements:
+  - Ensure the docker.service file ownership is set to root:root
+  - Ensure that docker.service file permissions are appropriately set
+  - Ensure that docker.socket file ownership is set to root:root
+  - Ensure that docker.socket file permissions are set to 644 or more restrictive
+  - Ensure that the /etc/docker directory ownership is set to root:root
+  - Ensure that /etc/docker directory permissions are set to 755 or more restrictively
+  - Ensure that registry certificate file ownership is set to root:root
+element28:
+  name: docker daemon logging
+  requirements:
+  - Ensure that there are audit rules for the Docker daemon
+  - Verify that there are audit rules for the Docker daemon
+element29:
+  name: docker engine v26.1.4
+  requirements:
+  - Ensure that Docker Engine v26.1.4 is deployed
+  - Ensure that the Docker Engine version is updated to the latest stable version
+  - Ensure that the Docker Engine version is configured correctly
+element30:
+  name: docker exec privileged
+  requirements:
+  - Do not use docker exec with the --privileged option
+  - This practice could be insecure
+element31:
+  name: docker experimental
+  requirements:
+  - Ensure that experimental features are not implemented in production
+  - Ensure that experimental features are not enabled in production
+element32:
+  name: docker logging
+  requirements:
+  - Ensure that there are audit rules for the Docker daemon
+  - Verify that there are audit rules for the Docker daemon
+element33:
+  name: docker logging archiving
+  requirements:
+  - For example, you could ensure that these are rotated and archived periodically
+element34:
+  name: docker logging rotation
+  requirements:
+  - Ensure that these are rotated and archived periodically
+  - For example, you could ensure that these are rotated and archived periodically
+element35:
+  name: docker network
+  requirements:
+  - Follow the Docker documentation and set up a user-defined network.
+  - All containers should be run in this network.
+element36:
+  name: docker run --rm -it --security-opt=no-new-privileges nginx
+  requirements:
+  - docker run --rm -it --security-opt=no-new-privileges nginx
+element37:
+  name: docker security recommendations
+  requirements:
+  - Ensure that the host's network namespace is not shared
+  - Ensure that the memory usage for containers is limited
+  - Ensure that CPU priority is set appropriately on containers
+  - Ensure that the container's root filesystem is mounted as read only
+  - Ensure that docker exec commands are not used with the privileged option
+element38:
+  name: docker server certificate file
+  requirements:
+  - Ensure that the Docker server certificate file (the file that is passed along
+    with the --tlscert parameter) is individual owned and group owned by root.
+  - Ensure that the Docker server certificate file is protected from any tampering.
+  - Ensure that the Docker server certificate file (the file that is passed along
+    with the --tlskey parameter) has permissions of 444 or more restrictive permissions.
+element39:
+  name: docker server certificate file ownership
+  requirements:
+  - You should verify that the Docker server certificate file (the file that is passed
+    along with the --tlscert parameter) is individually owned and group owned by root.
+  - This ensures that the Docker server certificate file cannot be modified by less
+    privileged users.
+element40:
+  name: docker server certificate key file
+  requirements:
+  - Ensure that the Docker server certificate key file (the file that is passed along
+    with the --tlskey parameter) has permissions of 400
+  - Ensure that the Docker server certificate key file is protected from any tampering
+    or unneeded reads.
+  - Ensure that the Docker server certificate key file (the file that is passed along
+    with the --tlskey parameter) is individually owned and group owned by root.
+  - Ensure that the Docker server certificate key file (the file that is passed along
+    with the --tlskey parameter) has permissions of 444 or more restrictive permissions.
+element41:
+  name: docker socket
+  requirements:
+  - Do not mount the Docker socket inside any containers.
+  - Ensure that the Docker socket file permissions are set to 660 or more restrictively
+element42:
+  name: docker socket file
+  requirements:
+  - The Docker socket file should be owned by root and group owned by docker
+  - The Docker socket file should have permissions of 660 or more restrictively
+element43:
+  name: docker swarm
+  requirements:
+  - For use if Docker Swarm will be enabled
+element44:
+  name: docker swarm init
+  requirements:
+  - You should review whether you wish to run Docker swarm init --autolock.
+  - If you want to set --autolock on an existing swarm manager node, use the following
+    command. docker swarm update --autolock
+  - If you are initializing a swarm, use the command below. docker swarm init --autolock
+element45:
+  name: docker swarm manager auto-lock
+  requirements:
+  - You should review whether you wish to run Docker swarm manager in auto-lock mode.
+  - If you are initializing a swarm, use the command below. If a key value is returned,
+    it means that the swarm was initialized with the --autolock flag.
+  - If you want to set --autolock on an existing swarm manager node, use the following
+    command. docker swarm update --autolock
+  - If you are initializing a swarm, use the command below. docker swarm init --autolock
+element46:
+  name: docker swarm unlock-key
+  requirements:
+  - You should run the command below to ensure that each overlay network has been
+    encrypted.
+  - If you are initializing a swarm, use the command below. docker swarm init --autolock
+element47:
+  name: docker swarm update --autolock
+  requirements:
+  - You should review whether you wish to set --autolock on an existing swarm manager
+    node.
+  - If you want to set --autolock on an existing swarm manager node, use the following
+    command. docker swarm update --autolock
+element48:
+  name: docker version
+  requirements:
+  - Ensure that the Docker version is up to date
+  - Monitor Docker versions regularly
+element49:
+  name: docker.service file
+  requirements:
+  - Ensure that the docker.service file ownership is set to root:root
+  - Ensure that docker.service file permissions are appropriately set
+  - Ensure that the docker.service file ownership is set to root:docker
+element50:
+  name: docker.sock
+  requirements:
+  - Audit docker.sock, if applicable.
+  - Ensure that audit rule is added to /etc/audit/audit.rules
+element51:
+  name: docker.socket file
+  requirements:
+  - Ensure that the docker.socket file ownership is set to root:root
+  - Ensure that the docker.socket file permissions are set to 644 or more restrictive
+element52:
+  name: docker_content_trust
+  requirements:
+  - Enable Content Trust in a bash shell
+  - Run the command below to ensure that Docker images have the appropriate HEALTHCHECK
+    instruction configured.
+element53:
+  name: dockerfile
+  requirements:
+  - Ensure that COPY is used instead of ADD in Dockerfiles
+  - Ensure secrets are not stored in Dockerfiles
+  - Ensure that COPY is used instead of ADD in Dockerfiles.
+  - Ensure secrets are not stored in Dockerfiles.
+element54:
+  name: dockerinfo
+  requirements:
+  - 'To review the dockerd startup options, use:'
+  - ps -ef | grep dockerd
+  - docker info --format='{{ .SecurityOptions }}
+element55:
+  name: ensure that the docker.service file ownership is set to root
+  requirements:
+  - root
+element56:
+  name: ensure that the docker.socket file ownership is set to root
+  requirements:
+  - root
+element57:
+  name: healthcheck
+  requirements:
+  - Add the HEALTHCHECK instruction to your Docker container images
+  - Follow the Docker documentation and rebuild your container images to include the
+    HEALTHCHECK instruction
+element58:
+  name: host device exposure
+  requirements:
+  - Ensure that host devices are not directly exposed to containers
+  - Do not directly expose host devices to containers
+element59:
+  name: host network namespace
+  requirements:
+  - The host's network namespace is not shared
+  - The container is not placed inside a separate network stack
+element60:
+  name: host process namespace
+  requirements:
+  - Ensure that the host's process namespace is not shared
+  - Container processes cannot see processes on the host system
+element61:
+  name: image scanning
+  requirements:
+  - Ensure images are scanned and rebuilt to include security patches
+  - Ensure that images have been re-built ensuring that the latest version of the
+    base images are used
+element62:
+  name: mount propagation mode
+  requirements:
+  - Ensure mount propagation mode is not set to shared
+  - Do not use shared mount propagation mode unless explicitly needed
+element63:
+  name: name
+  requirements:
+  - docker.service file
+  - docker.socket file
+  - docker.socket file permissions
+  - docker.service file ownership
+  - docker.service file permissions
+  - container user
+  - Dockerfile
+  - Memory Usage
+  - CPU Priority
+element64:
+  name: network bridge
+  requirements:
+  - Restrict inter-container communication on the default network bridge
+  - Ensure all containers connected to the docker0 bridge drop NET_RAW capability
+element65:
+  name: network ports
+  requirements:
+  - Limit the number of ports that can be used.
+  - Do not share the host's user namespaces with containers.
+element66:
+  name: node certificates
+  requirements:
+  - Rotate swarm node certificates in line with your organizational security policy
+  - 'Rationale: Docker Swarm uses TLS for clustering operations between its nodes'
+  - Currently, root CA certificates are not rotated automatically
+  - You should establish a process for rotating them in line with your organizational
+    security policy
+  - 'Default Value: By default, node certificates are rotated automatically every
+    90 days'
+  - 'References: 1. https://docs.docker.com/engine/reference/commandline/swarm_update/#exampl'
+element67:
+  name: pids limit
+  requirements:
+  - Set the PIDs limit value as appropriate.
+  - Incorrect values might leave containers unusable.
+element68:
+  name: privileged containers
+  requirements:
+  - Ensure that privileged containers are not used
+  - Ensure that the --privileged flag is not used
+element69:
+  name: privileged ports
+  requirements:
+  - The privileged ports below 1024 are considered privileged ports.
+  - Docker does, however, allow a container port to be mapped to a privileged port
+    on the host if the user explicitly declares it.
+element70:
+  name: profile applicability
+  requirements:
+  - • Level 1 - Docker - Linux
+element71:
+  name: 'rationale: by default a container can use all of the memory on the host.
+    you can use memory limit mechanisms to prevent a denial of service occurring where
+    one container consumes all of the host’s resources and other containers on the
+    same host are therefore not able to function. having no limit on memory usage
+    can lead to issues where one container can easily make the whole system unstable
+    and as a result unusable. impact: if correct memory limits are not set on each
+    container, one process can expand its usage and cause other containers to run
+    out of resources. audit: you should run the following command: docker ps --quiet
+    --all'
+  requirements:
+  - 'xargs docker inspect --format ''{{ .Id }}: Memory={{.HostConfig.Memory }}'' If
+    this command returns 0, it means that memory limits are not in place; if it returns
+    a non-zero value other than 0, it means they are in place. Remediation: You should
+    run the container with only as much memory as it requires by using the --memory
+    argument. For example, you could run a container using the command below: docker
+    run -d --memory 256m centos sleep 1000'
+element72:
+  name: registry certificate file
+  requirements:
+  - Ensure that registry certificate file ownership is set to root:root
+  - Ensure that registry certificate file permissions are set to 444 or more restrictively
+element73:
+  name: secure registry
+  requirements:
+  - Ensure that insecure registries are not used
+  - Ensure that all registries are secure
+element74:
+  name: segmentation
+  requirements:
+  - Segment the network based on sensitivity.
+  - Segment the network based on the label or classification level of the information
+    stored on the servers.
+element75:
+  name: swarm manager auto-lock key
+  requirements:
+  - Rotate the swarm manager auto-lock key periodically
+  - 'Profile Applicability: Level 1 - Docker Swarm'
+  - 'Description: You should rotate the swarm manager auto-lock key periodically'
+  - 'Rationale: The swarm manager auto-lock key is not automatically rotated'
+  - 'Impact: None'
+  - 'Audit: Run one of the commands below and ensure that the node certificate Expiry
+    Duration is set as appropriate'
+  - 'Remediation: You should run the command to rotate a certificate'
+element76:
+  name: swarm service
+  requirements:
+  - Ensure that swarm services are bound to a specific host interface
+  - By default, Docker swarm services listen on all interfaces on the host
+element77:
+  name: tls ca certificate file permissions
+  requirements:
+  - You should verify that the TLS CA certificate file (the file that is passed along
+    with the --tlscert parameter) has permissions of 444 or is set more restrictively.
+  - This ensures that the TLS CA certificate file is protected from any tampering.
+element78:
+  name: user namespaces
+  requirements:
+  - Share the host's user namespaces with containers.
+  - User namespaces ensure that a root process inside the container will be mapped
+    to a non-root process outside the container.
+element79:
+  name: v8
+  requirements:
+  - Restrict Administrator Privileges to Dedicated Administrator Accounts
+  - Conduct general computing activities, such as internet browsing, email, and productivity
+    suite use, from the user’s primary, non-privileged account.
+  - Ensure that the Containerd socket file is owned by root and group owned by root
+  - Restrict administrator privileges to dedicated administrator accounts on enterprise
+    assets.
