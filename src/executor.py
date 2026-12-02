@@ -1,9 +1,10 @@
 """Task 3: Executor.
-Input: Text files produced by Comparator.py
-Expected Output: CSV file summarising Hadolint findings
+
+Input: Output text files from the Comparator (Task 2)
+Expected output: A CSV file with the headers FilePath, DefaultSeverity, RULEID, COUNT
 
 Pipeline position
-
+-----------------
 Task 1 (Extractor)  -> two YAML files of key data elements (KDEs)
 Task 2 (Comparator) -> two TEXT files describing differences between the YAMLs
 Task 3 (this file)  -> turns those differences into Hadolint rules, runs
@@ -21,13 +22,16 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import zipfile
 from pathlib import Path
 
 import pandas as pd
 
-# Constants strings
+# --------------------------------------------------------------------------
+# Constants
+# --------------------------------------------------------------------------
 
 # Exact sentences the Task 2 Comparator writes when nothing differs.
 NO_DIFF_NAMES = "NO DIFFERENCES IN REGARDS TO ELEMENT NAMES"
@@ -40,7 +44,9 @@ NO_DIFF_FOUND = "NO DIFFERENCES FOUND"
 # Task 2 line, e.g. the line
 #     user privileges,Ensure a user for the container has been created
 # contains the word "user", so it maps to DL3002 (last USER should not be root).
-
+# This is a starting point; check each ID against the Hadolint rule list
+# (github.com/hadolint/hadolint, "Rules" section) and extend it using the
+# real differences your Comparator produces.
 RULE_KEYWORDS = {
     "user":       ["DL3002"],                    # last USER should not be root
     "root":       ["DL3002"],
@@ -61,11 +67,16 @@ RULE_KEYWORDS = {
     "maintainer": ["DL4000"],                    # MAINTAINER is deprecated
 }
 
-# Used only when differences exist
+# Used only when differences exist but no keyword matched, so the rules file
+# is never empty. Change or remove this if your group prefers another behaviour.
 DEFAULT_RULES = ["DL3002", "DL3006", "DL3007", "DL3008", "DL3020"]
 
 # A rule ID looks like DL3002 (Hadolint) or SC2086 (ShellCheck, run inside Hadolint).
 RULE_ID_PATTERN = re.compile(r"^(DL|SC)\d{4}$")
+
+# The Dockerfile dataset is NOT stored in the repo, so the program has to find
+# it at run time. This is the file name it looks for (see _locate_dockerfiles).
+DATASET_NAME = "dockerfiles.zip"
 
 # Column layouts. The DataFrame keeps extra detail (line, message); the CSV
 # keeps only the four headers the assignment requires.
@@ -73,8 +84,9 @@ DF_COLUMNS = ["FilePath", "DefaultSeverity", "RULEID", "Line", "Message"]
 CSV_HEADERS = ["FilePath", "DefaultSeverity", "RULEID", "COUNT"]
 
 
-# Heper functions to keep main functions clean and readable
-# Claude code used to produce helper function to simplify main functions
+# --------------------------------------------------------------------------
+# Small helpers
+# --------------------------------------------------------------------------
 
 def _read_clean_lines(path):
     """Return the non-empty, whitespace-stripped lines of a text file."""
@@ -167,8 +179,48 @@ def _hadolint_command(root, relative_path):
                        "Install Hadolint, or start Docker Desktop.")
 
 
+def _locate_dockerfiles(explicit_path=None):
+    """Find the Dockerfile dataset (a .zip or a folder) and return its path.
 
+    The dataset is not in the repo, so when no path is given the search
+    covers the places a user or the TA is most likely to have put it:
+        1. dockerfiles.zip in the folder the program is run from
+        2. data/dockerfiles.zip in that folder
+        3. dockerfiles.zip next to the PyInstaller binary (or next to this file)
+    A path given explicitly is never second-guessed: if it is missing, fail.
+    """
+    if explicit_path:
+        if not os.path.exists(explicit_path):
+            raise FileNotFoundError(
+                f"Dockerfile dataset not found at '{explicit_path}'. "
+                "Check the path passed to --dockerfiles.")
+        return str(explicit_path)
+
+    # sys.frozen is set inside a PyInstaller binary, where __file__ points at a
+    # temporary unpack folder, so the binary's own folder is the useful one.
+    if getattr(sys, "frozen", False):
+        program_folder = Path(sys.executable).resolve().parent
+    else:
+        program_folder = Path(__file__).resolve().parent
+
+    candidates = [
+        Path.cwd() / DATASET_NAME,
+        Path.cwd() / "data" / DATASET_NAME,
+        program_folder / DATASET_NAME,
+    ]
+    for candidate in candidates:
+        if candidate.exists():
+            return str(candidate)
+
+    searched = "\n  ".join(str(c) for c in candidates)
+    raise FileNotFoundError(
+        f"Dockerfile dataset ({DATASET_NAME}) not found. Pass its location "
+        f"with --dockerfiles, or place it in one of:\n  {searched}")
+
+
+# --------------------------------------------------------------------------
 # Function 1: read the two TEXT files from Task 2
+# --------------------------------------------------------------------------
 
 def read_diff_files(names_path, reqs_path):
     """Load the Task 2 element-name file and element-requirement file.
@@ -181,8 +233,9 @@ def read_diff_files(names_path, reqs_path):
     return names_lines, reqs_lines
 
 
-
+# --------------------------------------------------------------------------
 # Function 2: decide whether anything differs and map it to Hadolint rules
+# --------------------------------------------------------------------------
 
 def determine_rules(names_lines, reqs_lines, out_path):
     """Write the rules TEXT file and return its path.
@@ -208,8 +261,10 @@ def determine_rules(names_lines, reqs_lines, out_path):
         handle.write("\n".join(output_lines) + "\n")
     return out_path
 
-# Function 3: run Hadolint and return a pandas DataFrame
 
+# --------------------------------------------------------------------------
+# Function 3: run Hadolint and return a pandas DataFrame
+# --------------------------------------------------------------------------
 
 def run_hadolint(dockerfiles_path, rules_path):
     """Run Hadolint over every Dockerfile in a .zip (or folder).
@@ -219,6 +274,11 @@ def run_hadolint(dockerfiles_path, rules_path):
     Returns a DataFrame with columns FilePath, DefaultSeverity, RULEID,
     Line, Message.
     """
+    # A wrong path would otherwise look like an empty folder and silently
+    # produce a header-only CSV, which reads as a clean scan.
+    if not os.path.exists(dockerfiles_path):
+        raise FileNotFoundError(f"Dockerfile dataset not found: {dockerfiles_path}")
+
     wanted_rules = _read_rule_filter(rules_path)
     rows = []
 
@@ -260,8 +320,9 @@ def run_hadolint(dockerfiles_path, rules_path):
     return pd.DataFrame(rows, columns=DF_COLUMNS)
 
 
-
+# --------------------------------------------------------------------------
 # Function 4: write the CSV report
+# --------------------------------------------------------------------------
 
 def write_csv(df, out_path):
     """Write FilePath,DefaultSeverity,RULEID,COUNT to out_path; return the path."""
@@ -279,17 +340,22 @@ def write_csv(df, out_path):
     return out_path
 
 
+# --------------------------------------------------------------------------
+# Glue for main.py / the PyInstaller binary (not one of the four graded functions)
+# --------------------------------------------------------------------------
 
-# the PyInstaller binary
-
-
-def run_executor(names_path, reqs_path, dockerfiles_zip,
+def run_executor(names_path, reqs_path, dockerfiles=None,
                  rules_out="outputs/task3-rules.txt",
                  csv_out="outputs/task3-results.csv"):
-    """Run Task 3 end to end and return the CSV path."""
+    """Run Task 3 end to end and return the CSV path.
+
+    `dockerfiles` is optional: leave it as None to let _locate_dockerfiles
+    search the usual places, or pass the location of the zip (or folder).
+    """
+    # Locate the dataset first so a missing file fails immediately and clearly,
+    # before any output files are written.
+    dataset = _locate_dockerfiles(dockerfiles)
     names_lines, reqs_lines = read_diff_files(names_path, reqs_path)
     rules_path = determine_rules(names_lines, reqs_lines, rules_out)
-    df = run_hadolint(dockerfiles_zip, rules_path)
+    df = run_hadolint(dataset, rules_path)
     return write_csv(df, csv_out)
-
-
