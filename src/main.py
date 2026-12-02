@@ -1,4 +1,5 @@
 """Run the whole pipeline: python main.py <doc1.pdf> <doc2.pdf> [options]"""
+from executor import run_executor, _locate_dockerfiles
 import argparse
 import os
 
@@ -18,11 +19,13 @@ def main(argv=None):
     p = argparse.ArgumentParser(description="CIS requirements change detector")
     p.add_argument("pdf1")
     p.add_argument("pdf2")
-    p.add_argument("--dockerfiles", default="data/dockerfiles.zip")
+    p.add_argument("--dockerfiles", default=None)
     p.add_argument("--out", default="outputs")
     p.add_argument("--compare-with", choices=list(BUILDERS), default="few-shot",
                    help="prompt type whose YAMLs feed the comparator")
+    
     args = p.parse_args(argv)
+    dockerfiles = _locate_dockerfiles(args.dockerfiles)   # fail now, before the slow Gemma step
 
     doc1, doc2 = validate_inputs(args.pdf1, args.pdf2)
     os.makedirs(args.out, exist_ok=True)
@@ -50,9 +53,9 @@ def main(argv=None):
     compare_element_names(d1, d2, names_txt)
     compare_requirements(d1, d2, reqs_txt)
 
-    csv_path = run_executor(names_txt, reqs_txt, args.dockerfiles,
-                            rules_out=os.path.join(args.out, "task3-rules.txt"),
-                            csv_out=os.path.join(args.out, "task3-results.csv"))
+    csv_path = run_executor(names_txt, reqs_txt, dockerfiles,
+                        rules_out=os.path.join(args.out, "task3-rules.txt"),
+                        csv_out=os.path.join(args.out, "task3-results.csv"))
     print(f"Done. CSV written to {csv_path}")
 
 
